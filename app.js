@@ -1,3 +1,4 @@
+
 let tasks = JSON.parse(localStorage.getItem("auditTasks")) || [];
 
 function saveTasks() {
@@ -7,6 +8,7 @@ function saveTasks() {
 function addTask() {
   const name = document.getElementById("taskName").value.trim();
   const deadline = document.getElementById("deadline").value;
+  const priority = document.getElementById("taskPriority").value;
 
   if (!name) {
     alert("Введите название задачи");
@@ -17,11 +19,13 @@ function addTask() {
     id: Date.now(),
     name: name,
     deadline: deadline,
+    priority: priority,
     status: "Новая"
   });
 
   document.getElementById("taskName").value = "";
   document.getElementById("deadline").value = "";
+  document.getElementById("taskPriority").value = "Средний";
 
   saveTasks();
   renderTasks();
@@ -50,12 +54,12 @@ function deleteTask(id) {
 
 function renderTasks() {
   const container = document.getElementById("tasks");
-
   container.innerHTML = "";
 
   tasks.forEach(task => {
     const overdue = task.deadline &&
-      new Date(task.deadline + "T00:00:00") < new Date(new Date().toDateString()) &&
+      new Date(task.deadline + "T00:00:00") <
+      new Date(new Date().toDateString()) &&
       task.status !== "Выполнена";
 
     const div = document.createElement("div");
@@ -64,6 +68,7 @@ function renderTasks() {
     div.innerHTML = `
       <strong>${escapeHTML(task.name)}</strong>
       <p>Срок: ${task.deadline || "Не указан"}</p>
+      <p>Приоритет: ${escapeHTML(task.priority || "Средний")}</p>
       <p>Статус: ${task.status}</p>
       ${overdue ? "<p style='color:red'>⚠ Просрочено</p>" : ""}
       <button onclick="changeStatus(${task.id})">Изменить статус</button>
