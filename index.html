@@ -24,8 +24,15 @@
     <section>
       <h2>Добавить задачу</h2>
       <input id="taskName" placeholder="Название задачи">
-      <input id="deadline" type="date">
-      <button onclick="addTask()">Добавить</button>
+<input id="deadline" type="date">
+
+<select id="taskPriority">
+    <option value="Высокий">Высокий приоритет</option>
+    <option value="Средний" selected>Средний приоритет</option>
+    <option value="Низкий">Низкий приоритет</option>
+</select>
+
+<button onclick="addTask()">Добавить</button>
     </section>
 
     <section>
